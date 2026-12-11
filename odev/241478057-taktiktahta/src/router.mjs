@@ -444,3 +444,20 @@ export async function route(query, options = {}) {
   const { decision } = await routeDetailed(query, options);
   return decision;
 }
+
+export function resolvePlayableClip(decision) {
+  const clipId = decision && typeof decision.clip_id === "string" ? decision.clip_id : FALLBACK_ID;
+  const clip = CLIPS.get(clipId) || CLIPS.get(FALLBACK_ID);
+  return {
+    clip_id: clip.clip_id,
+    category: clip.category,
+    title: clip.title,
+    video_id: clip.video_id,
+    source_url: clip.source_url,
+    start_s: clip.start_s,
+    end_s: clip.end_s,
+    channel: clip.channel,
+    transcript: clip.transcript,
+    tags: clip.tags,
+  };
+}

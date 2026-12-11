@@ -1,0 +1,11 @@
+{
+  "name": "taktiktahta-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/router.test.mjs",
+    "eval": "node src/evaluate.mjs"
+  }
+}

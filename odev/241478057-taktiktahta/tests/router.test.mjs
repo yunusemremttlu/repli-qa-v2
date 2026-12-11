@@ -115,3 +115,24 @@ test("TDD-3: no-generation contract and catalog-only playback invariants", async
   const safeFromBad = resolvePlayableClip({ clip_id: "MADE_UP_CLIP" });
   assert.equal(safeFromBad.clip_id, FALLBACK_ID);
 });
+
+test("Regression: Turkish normalization, typo tolerance, and catalog uniqueness", async () => {
+  const seenIds = new Set();
+  for (const clip of CATALOG) {
+    assert.equal(seenIds.has(clip.clip_id), false, `Duplicate clip_id: ${clip.clip_id}`);
+    seenIds.add(clip.clip_id);
+  }
+
+  const typo = await route("ofsayd kurali nasil oluyo beyler");
+  assert.equal(typo.clip_id, "OFFSIDE_01");
+  assert.equal(typo.layer, "keyword");
+  assert.equal(typo.fallback, false);
+
+  const noTrChars = await route("geriden oyun kurma nasil yapilir");
+  assert.equal(noTrChars.clip_id, "BUILD_01");
+  assert.equal(noTrChars.layer, "keyword");
+
+  const varQuery = await route("VAR sistemi ne zaman devreye girer?");
+  assert.equal(varQuery.clip_id, "VAR_01");
+  assert.equal(varQuery.layer, "keyword");
+});

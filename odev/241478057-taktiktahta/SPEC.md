@@ -3,19 +3,20 @@
 ## 1. Alan ve Kaynak Havuzu
 **Alan:** Futbol Taktikleri ve Oyun Kuralları (Üretken değil, hazır klip seçimi / *Decision, not generate*).
 
-Kullanıcının sorduğu futbol taktiği veya oyun kuralı sorusuna sıfırdan metin, ses ya da animasyon karakteri **üretilmez**. Bunun yerine önceden damıtılmış 22 adet gerçek YouTube eğitim klibi (ve 1 güvenli `FALLBACK_01` klibi) arasından soruya tam karşılık gelen **10–60 saniyelik** `start_s`–`end_s` zaman aralığı seçilir ve YouTube gömme oynatıcısında tam o aralıkta oynatılır.
+Kullanıcının sorduğu futbol taktiği veya oyun kuralı sorusuna sıfırdan metin, ses ya da animasyon karakteri **üretilmez**. Bunun yerine önceden damıtılmış 23 adet gerçek YouTube eğitim klibi (ve 1 güvenli `FALLBACK_01` klibi) arasından soruya tam karşılık gelen **10–60 saniyelik** `start_s`–`end_s` zaman aralığı seçilir ve YouTube gömme oynatıcısında tam o aralıkta oynatılır.
 
 ### Kaynak Havuzu (YouTube Kanalları ve Videolar)
-- **90plus1** — *Taçtan Gol Olur mu? Futbolun Tüm Kuralları 10 Dakikada* (`RyRE2CUv03A`): Ofsayt, serbest vuruş, penaltı
-- **Ne Gerek Var** — *Futbol Kuralları Rehberi: Ofsayttan VAR'a Her Şey!* (`ehPf7lGkZvY`): VAR, korner, sarı/kırmızı kart, futbola giriş (`FALLBACK_01`)
+- **90plus1** — *Taçtan Gol Olur mu? Futbolun Tüm Kuralları 10 Dakikada* (`RyRE2CUv03A`): VAR, ofsayt, serbest vuruş, penaltı, 8 saniye kaleci kuralı
+- **Ne Gerek Var** — *Futbol Kuralları Rehberi: Ofsayttan VAR'a Her Şey!* (`ehPf7lGkZvY`): Korner, sarı/kırmızı kart, futbola giriş (`FALLBACK_01`)
 - **Futboldur Hayat** — *Futbolda Geçiş Oyunu Nedir? Gegenpress ve Kontra Atak* (`FAuR_3UZwhQ`): Geçiş oyunu, karşı pres, kontra atak
 - **The Tactical Minute** — *Bek Devrimi: Artık Kanat Değil, Orta Saha Oynuyorlar* (`EiFOU3-N4qU`): Bindiren bek, kanat bek, içe kat eden bek
-- **Altı Numara** — *Alan Savunması* (`mAAxaSOyKXc`), *4-3-3* (`x33fjzX-nwA`), *4-2-3-1* (`xSOAblJLDMk`), *3-5-2* (`DFeFWCYX2x4`)
+- **Kontraspor** — *4-3-3* (`f6u1d_ZRa4c`), *4-2-3-1* (`qcJOF02jkTg`)
+- **Altı Numara** — *Alan Savunması* (`mAAxaSOyKXc`), *3-5-2* (`DFeFWCYX2x4`)
 - **Akıl Oyunu** — *Sahte 9* (`uju3gcSsNK8`), *Tiki-Taka* (`HzNTFklazxM`)
-- **ANALİZ TAHTAM** — *Geriden Oyun Kurma* (`hhmwD2pIZo4`)
+- **Taktiksel Futbol** — *Geriden Oyun Kurma* (`wUPVmndo2kQ`)
 - **Soccer Training Animation** — *Üçgen Alanda Pas* (`dtnG3DCYJb0`)
 - **ÇETİN CANLI** — *Kaleci 1v1 Pozisyon Alma ve Açı Daraltma* (`f8P2xZKTpbY`)
-- **Ders Notu Merkezi** — *Elle Oynama ve Destek Kolu Kuralı* (`0tg1bvl1rSE`)
+- **Rize TT Spor** — *Ceza Sahasında Elle Oynama* (`zq-9I__Xcfw`)
 
 ## 2. Kesin JSON Çıktı Sözleşmesi
 Karar motoru (`route`) her sorgu için yalnızca aşağıdaki 7 alandan oluşan kesin JSON nesnesini döndürür. Üretim yasağı gereği cevap nesnesinde katalog dışı serbest içerik alanı bulunmaz; oynatılan her klip `catalog.json` içindeki doğrulanmış bir kayıttır.

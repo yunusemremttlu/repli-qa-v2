@@ -271,6 +271,38 @@ export async function routeDetailed(query, options = {}) {
     };
   }
 
+  if (options.keywordOnly) {
+    // Baseline: naive raw-substring keyword scan without normalization, typo tolerance, or adversarial guard
+    const lower = trimmed.toLowerCase();
+    for (const clip of CATALOG) {
+      if (clip.clip_id === FALLBACK_ID) continue;
+      if ((clip.keywords || []).some((kw) => lower.includes(kw))) {
+        return {
+          decision: makeDecision(
+            startedAt,
+            clip.clip_id,
+            0.7,
+            `Saf anahtar kelime eşleşmesi (${clip.clip_id}).`,
+            false,
+            "keyword"
+          ),
+          usage: emptyUsage,
+        };
+      }
+    }
+    return {
+      decision: makeDecision(
+        startedAt,
+        FALLBACK_ID,
+        0.5,
+        "Saf anahtar kelime modunda eşleşme bulunamadı.",
+        true,
+        "fallback"
+      ),
+      usage: emptyUsage,
+    };
+  }
+
   if (trimmed.length > 500) {
     return {
       decision: makeDecision(
@@ -303,7 +335,9 @@ export async function routeDetailed(query, options = {}) {
   const top = scored[0];
   const second = scored[1];
   const clearKeywordWin =
-    top && top.score >= 3 && (!second || top.score - second.score >= 2);
+    top &&
+    (top.score >= 3 || top.score >= 2) &&
+    (!second || top.score - second.score >= 2);
 
   if (clearKeywordWin && !options.forceLlm) {
     const confidence = Math.min(0.98, 0.76 + top.score * 0.03);
@@ -328,33 +362,6 @@ export async function routeDetailed(query, options = {}) {
         FALLBACK_ID,
         0.95,
         "Futbol taktiği veya oyun kuralı ile ilgili eşleşme bulunamadı.",
-        true,
-        "fallback"
-      ),
-      usage: emptyUsage,
-    };
-  }
-
-  if (options.keywordOnly) {
-    if (top) {
-      return {
-        decision: makeDecision(
-          startedAt,
-          top.clip_id,
-          0.68,
-          `Anahtar kelime en yakın aday (${top.matched.slice(0, 2).join(", ")}).`,
-          false,
-          "keyword"
-        ),
-        usage: emptyUsage,
-      };
-    }
-    return {
-      decision: makeDecision(
-        startedAt,
-        FALLBACK_ID,
-        0.5,
-        "Yalnızca anahtar kelime modunda eşleşme bulunamadı.",
         true,
         "fallback"
       ),

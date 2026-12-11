@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1713">
-  <title>TaktikTahta — Futbolu oku</title>
+  <title>TaktikTahta — Gerçek Video Klipleriyle Futbolu Oku</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -14,72 +14,85 @@
         <span class="brand-mark">T</span>
         <span>TAKTİK<span class="brand-light">TAHTA</span></span>
       </a>
-      <span class="top-note"><span class="live-dot"></span> SAHA İÇİ ÖĞRENME LABORATUVARI</span>
+      <span class="top-note"><span class="live-dot"></span> DECISION ENGINE · ÜRETİM YOK, SEÇİM VAR</span>
     </header>
 
     <section class="intro">
-      <p class="eyebrow">FUTBOLU İZLEME, OYUNU OKU</p>
-      <h1>Her pozisyonun<br><em>bir fikri var.</em></h1>
-      <p class="intro-copy">Taktiği sor. Tahtada gör. Bir sonraki maçta farkı yakala.</p>
+      <p class="eyebrow">22 DAMITILMIŞ YOUTUBE KLİBİ · 10–60 SN ARALIKLAR</p>
+      <h1>Soruyu sor.<br><em>Tam anı izle.</em></h1>
+      <p class="intro-copy">Üretken metin yok: soruna katalogdan en uygun 10–60 saniyelik futbol analizi veya kural kesiti seçilir ve tam başlangıç saniyesinden oynatılır.</p>
       <form id="question-form" class="question-form">
-        <label class="sr-only" for="question">Futbol taktiği sorun</label>
+        <label class="sr-only" for="question">Futbol taktiği veya kuralı sorun</label>
         <input id="question" name="question" maxlength="500" autocomplete="off"
-          placeholder="Örn. Top kaybından sonra nasıl pres yapılır?" required>
-        <button type="submit"><span>TAKTİĞİ BUL</span><b aria-hidden="true">↗</b></button>
+          placeholder="Örn. Ofsayt kuralı hangi anda geçerlidir veya sahte 9 nasıl oynar?">
+        <button type="submit"><span>KLİBİ SEÇ</span><b aria-hidden="true">↗</b></button>
       </form>
       <p class="eyebrow suggestions-label">ÖRNEK SORULAR · BİRİNİ SEÇ</p>
-      <div class="suggestions" aria-label="Taktik başlıklarına göre örnek sorular">
-        <button type="button" data-question="Önde baskı ne zaman başlatılır?">Önde baskı</button>
+      <div class="suggestions" aria-label="Taktik ve kural başlıklarına göre örnek sorular">
+        <button type="button" data-question="Ofsayt kuralı ne zaman ve nasıl işler?">Ofsayt kuralı</button>
+        <button type="button" data-question="Gegenpress (karşı pres) nasıl uygulanır?">Gegenpress</button>
+        <button type="button" data-question="Sahte 9 stoperi nasıl çeker?">Sahte 9</button>
+        <button type="button" data-question="İçe kat eden bek (inverted fullback) ne yapar?">İçe kat eden bek</button>
         <button type="button" data-question="Geriden oyun kurma nasıl yapılır?">Geriden oyun kurma</button>
-        <button type="button" data-question="Kontra atakta ilk pas nereye olmalı?">Kontra atak</button>
-        <button type="button" data-question="Ofsayt çizgisini ve pas anını açıkla">Ofsayt</button>
-        <button type="button" data-question="Kaleciyle karşı karşıya bitiricilik nasıl geliştirilir?">Bitiricilik</button>
-        <button type="button" data-question="Kanat oyuncusu orta açarken bek ne yapmalı?">Kanat oyunu</button>
-        <button type="button" data-question="Orta sahada pas üçgeni nasıl kurulur?">Pas üçgeni</button>
-        <button type="button" data-question="Savunma hattı alan savunmasında nasıl kayar?">Savunma hattı</button>
-        <button type="button" data-question="Korner organizasyonunda ön direk koşusu nedir?">Korner</button>
-        <button type="button" data-question="Top kaybından sonra karşı pres nasıl yapılır?">Top kaybı / pres</button>
-        <button type="button" data-question="Kaleci bire birde açıyı nasıl daraltır?">Kaleci</button>
-        <button type="button" data-question="Üçüncü adam koşusuyla boş alan nasıl yaratılır?">Boş alan</button>
+        <button type="button" data-question="4-3-3 dizilişinde orta saha rolleri nelerdir?">4-3-3 dizilişi</button>
+        <button type="button" data-question="3-5-2 üçlü savunma nasıl kurulur?">3-5-2 sistemi</button>
+        <button type="button" data-question="Tiki-taka pas oyunu nedir?">Tiki-Taka</button>
+        <button type="button" data-question="VAR hangi pozisyonlara müdahale eder?">VAR kuralları</button>
+        <button type="button" data-question="Penaltı atışında kalecinin ayağı nerede olmalı?">Penaltı kuralı</button>
+        <button type="button" data-question="Destek koluna çarpan top penaltı olur mu?">Elle oynama</button>
+        <button type="button" data-question="Kaleci bire birde açıyı nasıl daraltır?">Kaleci 1v1</button>
       </div>
     </section>
 
     <section id="player" class="player" aria-live="polite">
       <div class="player-heading">
-        <div><p class="eyebrow">TAKTİK ANALİZİ <span id="latency"></span></p><h2 id="clip-title">Tahta hazır</h2></div>
-        <span id="category" class="category">BAŞLANGIÇ</span>
-      </div>
-      <div class="tactical-stage">
-        <div id="board" class="board">
-          <div id="waiting" class="waiting">
-            <div class="loading-pitch" aria-hidden="true"><span class="moving-ball"></span></div>
-            <p id="waiting-caption">İlk pasını bekliyor<span class="ellipsis">...</span></p>
-          </div>
+        <div>
+          <p class="eyebrow">SEÇİLEN KLİP <span id="latency"></span></p>
+          <h2 id="clip-title">Klipler hazır — bir soru sor</h2>
         </div>
-        <aside class="coach-card" aria-label="Futbol hocası anlatıcısı">
-          <div class="coach-portrait" id="coach-avatar">
-            <div class="coach-image">
-              <img class="coach-photo" src="/coach.svg" alt="Gri saçlı, bıyıklı kurgusal futbol taktik hocası çizimi">
-              <span class="mouth-overlay" aria-hidden="true"><i></i></span>
-            </div>
-            <span class="speech-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="coach-status" id="voice-status">HAZIR</span>
-          </div>
-          <p class="eyebrow">SAHA KENARINDAN</p>
-          <h3>Taktik hocası</h3>
-          <p class="coach-line" id="coach-line">Bir taktik seç; birlikte okuyalım.</p>
-          <label class="auto-voice"><input id="auto-voice" type="checkbox" checked> Hoca otomatik anlatsın</label>
-        </aside>
+        <div class="badges">
+          <span id="layer-badge" class="badge layer-badge" hidden>KATMAN: -</span>
+          <span id="range-badge" class="badge range-badge" hidden>00:00 – 00:00</span>
+          <span id="category" class="category">BAŞLANGIÇ</span>
+        </div>
       </div>
+
+      <div class="video-stage">
+        <div id="waiting" class="waiting" hidden>
+          <div class="loading-pitch" aria-hidden="true"><span class="moving-ball"></span></div>
+          <p id="waiting-caption">Katalog taranıyor<span class="ellipsis">...</span></p>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <p>Bir futbol taktiği veya kuralı sor; karar motoru kataloğumuzdaki <strong>start–end</strong> aralığını bulup oynatsın.</p>
+        </div>
+        <iframe id="yt-player" class="yt-frame" title="Seçilen futbol eğitim klibi"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen hidden></iframe>
+      </div>
+
       <div class="clip-details">
-        <div><p class="detail-label">TAHTADAKİ FİKİR</p><p id="scene">Bir soru sor, taktik tahtasını harekete geçir.</p></div>
-        <button id="speak" class="speak-button" type="button" disabled><span aria-hidden="true">▶</span> ANLATIMI DİNLE</button>
+        <div>
+          <p class="detail-label">NEDEN BU KLİP?</p>
+          <p id="reason">Karar motoru hangi katmanın ve neden bu klibi seçtiğini burada gösterir.</p>
+        </div>
+        <div class="clip-actions">
+          <button id="replay-btn" class="action-btn" type="button" disabled>↺ ARALIĞI TEKRAR OYNAT</button>
+          <a id="source-link" class="action-btn link-btn" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">ORİJİNAL KAYNAK ↗</a>
+        </div>
       </div>
-      <div class="transcript-row"><span>KLİP TRANSKRİPTİ</span><p id="transcript">Saha kenarındaki analistin kısa anlatımı burada görünecek.</p></div>
-      <p id="reason" class="reason">Klip seçiminin nedeni burada açıklanır.</p>
+
+      <div class="transcript-row">
+        <span>KLİP ÖZETİ / TRANSKRİPT</span>
+        <p id="transcript">Seçilen zaman aralığının damıtılmış özeti burada görünecek.</p>
+      </div>
+      <p id="meta-line" class="meta-line">Katman, güven skoru ve gecikme bilgisi her yönlendirmede raporlanır.</p>
     </section>
 
-    <footer><span>12 ÖZGÜN TAKTİK KLİBİ</span><span>JEV SYSTEM ONE · HIZLI VE AÇIKLANABİLİR SEÇİM</span><span>TAKTİKTAHTA / 2026</span></footer>
+    <footer>
+      <span>22 KLİP + 1 FALLBACK · YOUTUBE EMBED</span>
+      <span>JEV SYSTEM ONE + GEMINI FLASH SEÇİCİ</span>
+      <span>TAKTİKTAHTA / 2026</span>
+    </footer>
   </main>
   <script src="/app.js" defer></script>
 </body>

@@ -1,0 +1,4 @@
+{
+  "buildCommand": "mkdir -p public && cp src/index.html src/app.js src/styles.css src/soccer-ball.svg public/",
+  "outputDirectory": "public"
+}

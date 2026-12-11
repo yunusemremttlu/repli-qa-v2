@@ -4,4 +4,4 @@
 
 | Sıra | Öğrenci / Kod Adı | Deterministik Skor (/100) | Altın Set (Soru) | Durum |
 |---|---|---:|---:|---|
-| — | *Henüz öğrenci teslimi merge edilmedi* | — | — | Bekleniyor |
+| 1 | [`241478057-taktiktahta`](odev/241478057-taktiktahta/) | **100** | 32 | ✅ Geçti |

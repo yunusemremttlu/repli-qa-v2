@@ -1,1 +1,54 @@
-[]
+[
+  {
+    "folder": "241478057-taktiktahta",
+    "score": 100,
+    "golden_count": 32,
+    "checks": [
+      {
+        "name": "SPEC.md (Sözleşme & Kabul Eşiği)",
+        "passed": true,
+        "pts": 15,
+        "max_pts": 15,
+        "detail": "JSON sözleşmesi ve kabul eşiği mevcut."
+      },
+      {
+        "name": "README.md (Kurulum & AI Ajan Beyanı)",
+        "passed": true,
+        "pts": 15,
+        "max_pts": 15,
+        "detail": "Kurulum komutları ve AI Ajan Beyanı mevcut."
+      },
+      {
+        "name": ".env.example (Ortam Şablonu)",
+        "passed": true,
+        "pts": 5,
+        "max_pts": 5,
+        "detail": "`.env.example` mevcut."
+      },
+      {
+        "name": "Altın Eval Seti (tests/golden_eval.json)",
+        "passed": true,
+        "pts": 30,
+        "max_pts": 30,
+        "detail": "32 soru, 4 farklı test tipi."
+      },
+      {
+        "name": "Eval Raporu (eval_report.md)",
+        "passed": true,
+        "pts": 15,
+        "max_pts": 15,
+        "detail": "Nicel metrikler (%, ms) raporlanmış."
+      },
+      {
+        "name": "Kaynak Kod & Uygulama Dosyaları",
+        "passed": true,
+        "pts": 20,
+        "max_pts": 20,
+        "detail": "9 kod dosyası tespit edildi."
+      }
+    ],
+    "warnings": [],
+    "secret_issues": [],
+    "status": "✅ Geçti"
+  }
+]

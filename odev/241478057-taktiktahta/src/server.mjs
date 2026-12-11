@@ -12,7 +12,6 @@ const STATIC_FILES = {
   "/index.html": ["index.html", "text/html; charset=utf-8"],
   "/styles.css": ["styles.css", "text/css; charset=utf-8"],
   "/app.js": ["app.js", "text/javascript; charset=utf-8"],
-  "/soccer-ball.svg": ["soccer-ball.svg", "image/svg+xml"],
 };
 
 function sendJson(res, status, payload) {
